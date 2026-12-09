@@ -39,7 +39,6 @@ In shared environments such as college hostels, shared apartments, offices, and 
 
 ### Room Management
 ![Room Management](assets/screenshots/roommanagement.png)
-
 ## 🛠️ Technologies Used
 
 | Technology | Purpose |
