@@ -1,78 +1,159 @@
-# CartShare
+# CartShare – Collaborative Shopping Ecosystem
 
-**CartShare** is a responsive collaborative shopping-list web application. Groups can create a room, join with a room code, build a shared cart, see room activity, track a shopping threshold, and print an itemised group receipt.
+A collaborative shopping platform designed to make group shopping easier, more organized, and transparent.
 
-## Features
+CartShare allows people living or working together to coordinate shopping through shared rooms, collaborative shopping lists, activity tracking, and printable group receipts.
 
-- Name-based demo access.
-- Create a room with a generated unique room code.
-- Join an existing room using its code.
-- Shared shopping cart with add, remove, and quantity controls.
-- Item attribution: each item records who added it.
-- Group total, item count, member list, and delivery-goal progress.
-- Room activity timeline.
-- LocalStorage persistence.
-- Cross-tab synchronization through the browser `storage` event.
-- Printable receipt with item, quantity, unit price, contributor, subtotal, delivery, and group total.
-- Responsive desktop, tablet, and mobile layouts.
+## 📌 Project Overview
 
-## Tech stack
+In shared environments such as college hostels, shared apartments, offices, and travel groups, coordinating purchases can become confusing. People often depend on messaging applications or spreadsheets, which can lead to missed items, duplicate purchases, and poor expense coordination.
 
-- HTML5
-- CSS3 (Flexbox, Grid, media queries)
-- Bootstrap 5 CSS and Bootstrap Icons
-- Vanilla JavaScript
-- Browser LocalStorage and Storage Events
-- JavaScript Print API and CSS print media rules
+**CartShare** addresses this problem by providing a centralized interface where group members can organize their shopping activities and manage a shared shopping cart.
 
-## Run locally
+## ✨ Key Features
 
-1. Download and extract the ZIP.
-2. Open the `CartShare` folder in VS Code.
-3. Install the **Live Server** extension (or use another static local server).
-4. Right-click `index.html` and choose **Open with Live Server**.
+- **User Interface:** Simple and responsive interface for navigating the application.
+- **Room Management:** Create or join shopping rooms using unique room codes.
+- **Shared Shopping Cart:** Add and remove shopping items from a common cart.
+- **Activity Tracking:** View a record of shopping activities performed by group members.
+- **Printable Group Receipt:** Generate a structured receipt for the group's shopping list.
+- **Data Persistence:** Store application data using browser LocalStorage.
+- **Cross-Tab Synchronization:** Synchronize updates across tabs in the same browser profile.
+- **Responsive Design:** Layout adapts to desktop, tablet, and mobile screen sizes.
 
-You can also serve the folder with Python:
+## 🖥️ Screenshots
 
-```bash
-python -m http.server 5500
-```
+### Login Page
+![Login Page](assets/screenshots/loginPage.png)
 
-Then visit `http://localhost:5500`.
+### Dashboard
+![Dashboard](assets/screenshots/dashboard.png)
 
-## Test collaboration
+### Activity Log
+![Activity Log](assets/screenshots/activitylog.png)
 
-1. Open the app in one browser tab.
-2. Enter a name and create a room.
-3. Copy the room code.
-4. Open the same local URL in another tab in the **same browser profile**.
-5. Enter a different name and join using the copied code.
-6. Add or update cart items in either tab. The other tab receives updates through the browser `storage` event.
+### Group Receipt
+![Group Receipt](assets/screenshots/receipt.png)
 
-> Important: this is a frontend-only classroom simulation. LocalStorage synchronizes tabs/windows that share the same browser origin and browser profile. It does not provide internet-based, cross-device collaboration. For multi-device production collaboration, connect a backend and real-time service (for example, Firebase or a WebSocket server).
+Room Management
+![Room Management](assets/screenshots/roommanagement.png)
 
-## Folder structure
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Application structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript | Application logic and interactions |
+| LocalStorage | Browser-based data persistence |
+| Flexbox & CSS Grid | Responsive layout management |
+| Browser Storage Events | Cross-tab synchronization |
+| Print CSS | Printable receipt layout |
+
+## 📂 Project Structure
 
 ```text
 CartShare/
+│
 ├── index.html
+│
 ├── css/
 │   ├── style.css
 │   └── responsive.css
+│
 ├── js/
 │   ├── app.js
-│   ├── storage.js
-│   ├── rooms.js
 │   ├── cart.js
+│   ├── rooms.js
+│   ├── storage.js
 │   ├── activity.js
 │   └── receipt.js
+│
 ├── assets/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── room.png
+│       ├── shared-cart.png
+│       ├── activity.png
+│       └── receipt.png
+│
 └── README.md
 ```
 
-## Notes
+## 🚀 Getting Started
 
-- The free-delivery goal is set to ₹1,500 in `js/storage.js` (`DELIVERY_GOAL`).
-- Room and cart data are stored in the browser. Clearing site data removes the demo rooms.
-- The name-based access screen is not secure authentication. Do not use real personal or payment information.
-- External fonts and Bootstrap Icons are loaded from CDNs, so an internet connection is needed for those assets.
+Follow these steps to run CartShare locally.
+
+### Prerequisites
+
+- A modern web browser.
+- Visual Studio Code (recommended).
+- Live Server extension (recommended).
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Vero1410/CartShare.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd CartShare
+```
+
+3. Open the project in Visual Studio Code:
+
+```bash
+code .
+```
+
+4. Open `index.html` using the Live Server extension.
+
+Alternatively, open `index.html` directly in your browser.
+
+## ⚙️ How It Works
+
+1. Open the CartShare application.
+2. Create a shopping room or join an existing room using its unique code.
+3. Add required products to the shared shopping cart.
+4. Manage items by adding or removing products.
+5. Review the activity log to track shopping actions.
+6. Generate and print the group's shopping receipt.
+
+## 🔍 Implementation Notes
+
+CartShare currently uses browser-based LocalStorage for data persistence. Its cross-tab synchronization works between tabs using the same browser profile.
+
+The current implementation is a frontend collaboration prototype. It does not provide server-based synchronization between different devices or browser profiles.
+
+## 🎯 Project Objectives
+
+- Build a practical collaborative web application.
+- Apply JavaScript DOM manipulation and event handling.
+- Implement browser-based data persistence.
+- Develop responsive layouts using CSS.
+- Understand cross-tab communication.
+- Generate printable documents using browser print functionality.
+
+## 🔮 Future Enhancements
+
+- Backend integration for multi-device collaboration.
+- User authentication and account management.
+- Real-time synchronization using WebSockets.
+- Individual expense contribution tracking.
+- Advanced shopping analytics and reports.
+
+## 👩‍💻 Author
+
+**Veronika S.**
+
+B.Tech – Computer Science and Engineering
+
+GitHub: [Vero1410](https://github.com/Vero1410)
+
+---
+
+*CartShare – Making collaborative shopping simpler and smarter.*
