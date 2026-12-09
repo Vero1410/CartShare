@@ -35,7 +35,7 @@ In shared environments such as college hostels, shared apartments, offices, and 
 ### Group Receipt
 ![Group Receipt](assets/receipt.png)
 
-###Room Management
+### Room Management
 ![Room Management](assets/roommanagement.png)
 
 ## 🛠️ Technologies Used
