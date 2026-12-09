@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f8f5">
+  <meta name="description" content="CartShare — shop together, split smarter.">
+  <title>CartShare — Shared shopping, made simple</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <div id="toast-region" class="toast-region" aria-live="polite"></div>
+
+  <!-- Access screen -->
+  <main id="access-screen" class="access-screen">
+    <section class="access-brand-panel">
+      <a class="brand brand-light" href="#"><span class="brand-mark"><i class="bi bi-basket2-fill"></i></span>cartshare<span class="brand-period">.</span></a>
+      <div class="access-message">
+        <span class="eyebrow light-eyebrow">BETTER TOGETHER</span>
+        <h1>Good things<br>are better <em>shared.</em></h1>
+        <p>Bring everyone's shopping list into one place. Plan together, spend transparently, and make every delivery count.</p>
+        <div class="access-proof"><span class="proof-avatars"><b>V</b><b>A</b><b>R</b><b>S</b></span><span>Made for the people you share life with.</span></div>
+      </div>
+      <div class="panel-decoration decoration-one"></div><div class="panel-decoration decoration-two"></div>
+      <span class="panel-footnote">A LITTLE LESS CHAOS. A LOT MORE CART.</span>
+    </section>
+    <section class="access-form-panel">
+      <div class="access-form-wrap">
+        <div class="mobile-brand"><a class="brand" href="#"><span class="brand-mark"><i class="bi bi-basket2-fill"></i></span>cartshare<span class="brand-period">.</span></a></div>
+        <span class="eyebrow">YOUR SHARED SHOPPING SPACE</span>
+        <h2>Let's get you in.</h2>
+        <p class="muted intro-copy">Enter your name to create a new room or join your group's room.</p>
+        <form id="identity-form">
+          <label for="user-name">Your name</label>
+          <input id="user-name" name="name" maxlength="28" placeholder="e.g. Veronika" autocomplete="name" required>
+          <div class="access-actions">
+            <button class="button button-primary button-wide" type="submit"><i class="bi bi-arrow-right"></i> Continue</button>
+          </div>
+        </form>
+        <div class="access-divider"><span>THEN CHOOSE YOUR ROOM</span></div>
+        <div class="room-choice-grid">
+          <button id="show-create" class="room-choice"><span class="choice-icon green-icon"><i class="bi bi-plus-lg"></i></span><strong>Create a room</strong><small>Start a new shared cart</small><i class="bi bi-arrow-up-right choice-arrow"></i></button>
+          <button id="show-join" class="room-choice"><span class="choice-icon lilac-icon"><i class="bi bi-door-open"></i></span><strong>Join a room</strong><small>Enter a room code</small><i class="bi bi-arrow-up-right choice-arrow"></i></button>
+        </div>
+        <div id="room-action" class="room-action hidden">
+          <form id="create-room-form" class="hidden">
+            <label for="new-room-name">Give your room a name</label>
+            <input id="new-room-name" maxlength="36" placeholder="Weekend groceries" required>
+            <button class="button button-primary button-wide" type="submit">Create shared room <i class="bi bi-arrow-right"></i></button>
+          </form>
+          <form id="join-room-form" class="hidden">
+            <label for="join-room-code">Room code</label>
+            <input id="join-room-code" maxlength="8" placeholder="e.g. CS4821" autocomplete="off" required>
+            <button class="button button-primary button-wide" type="submit">Join this room <i class="bi bi-arrow-right"></i></button>
+          </form>
+        </div>
+        <p class="access-note"><i class="bi bi-shield-check"></i> Your demo data stays in this browser.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Main application -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="brand" href="#"><span class="brand-mark"><i class="bi bi-basket2-fill"></i></span>cartshare<span class="brand-period">.</span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav">
+        <a href="#overview" class="side-link active" data-section="overview"><i class="bi bi-grid-1x2"></i><span>Overview</span></a>
+        <a href="#cart" class="side-link" data-section="cart"><i class="bi bi-bag"></i><span>Shared cart</span><span id="nav-cart-count" class="nav-count">0</span></a>
+        <a href="#activity" class="side-link" data-section="activity"><i class="bi bi-activity"></i><span>Activity</span></a>
+        <a href="#members" class="side-link" data-section="members"><i class="bi bi-people"></i><span>Members</span></a>
+      </nav>
+      <div class="sidebar-label room-label">CURRENT ROOM</div>
+      <div class="sidebar-room">
+        <span class="room-symbol"><i class="bi bi-house-heart"></i></span>
+        <span class="sidebar-room-copy"><strong id="sidebar-room-name">Shared room</strong><small id="sidebar-room-code">#CS0000</small></span>
+      </div>
+      <button id="copy-invite" class="invite-link"><i class="bi bi-link-45deg"></i> Copy room code</button>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip"><span class="tip-spark"><i class="bi bi-stars"></i></span><strong>Good tip</strong><p>Add items as you think of them. Your group can keep the list moving.</p></div>
+        <button id="switch-room" class="switch-room"><i class="bi bi-arrow-left-right"></i> Switch room</button>
+        <div class="user-profile"><span id="profile-avatar" class="avatar avatar-green">V</span><span class="profile-copy"><strong id="profile-name">Your name</strong><small>Room member</small></span><button id="logout" class="icon-button tiny-button" title="Leave room"><i class="bi bi-box-arrow-right"></i></button></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><div class="breadcrumb"><span>Workspace</span><i class="bi bi-chevron-right"></i><strong>Overview</strong></div><h1>Shopping, made simpler.</h1><p class="topbar-subtitle">A little organisation goes a long way.</p></div>
+        <div class="topbar-right"><span class="live-pill"><span class="live-dot"></span> Room is active</span><button id="header-invite" class="button button-outline"><i class="bi bi-person-plus"></i> Invite</button><span id="header-avatar" class="avatar avatar-green">V</span></div>
+      </header>
+
+      <section id="overview-section">
+        <section class="room-banner">
+          <div class="room-banner-left"><span class="room-banner-icon"><i class="bi bi-basket2"></i></span><div><span class="eyebrow">YOUR SHOPPING ROOM</span><h2 id="room-title">Weekend groceries</h2><p>One list, everyone's essentials.</p></div></div>
+          <div class="room-banner-right"><div class="member-stack" id="banner-members"></div><span id="banner-member-count" class="member-count">1 member</span><span class="banner-divider"></span><button id="banner-code" class="room-code-button">#CS0000 <i class="bi bi-copy"></i></button></div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card"><span class="stat-icon stat-icon-lilac"><i class="bi bi-bag-check"></i></span><div><span class="stat-label">Items in cart</span><strong id="stat-items" class="stat-value">0</strong><small>Across your group</small></div></article>
+          <article class="stat-card"><span class="stat-icon stat-icon-green"><i class="bi bi-wallet2"></i></span><div><span class="stat-label">Group total</span><strong id="stat-total" class="stat-value">₹0</strong><small>Current cart value</small></div></article>
+          <article class="stat-card"><span class="stat-icon stat-icon-peach"><i class="bi bi-people"></i></span><div><span class="stat-label">Contributors</span><strong id="stat-members" class="stat-value">1</strong><small>Shopping together</small></div></article>
+        </section>
+
+        <div class="dashboard-grid">
+          <section id="cart-section" class="panel cart-panel">
+            <div class="panel-heading"><div><span class="eyebrow">THE GROUP LIST</span><h2>Shared shopping cart</h2><p>Everything your group needs, in one place.</p></div><span id="cart-item-pill" class="soft-pill">0 items</span></div>
+            <form id="add-item-form" class="add-item-form">
+              <label class="field field-name"><i class="bi bi-search"></i><input id="item-name" maxlength="55" placeholder="Add something to the list..." required></label>
+              <label class="field field-price"><span>₹</span><input id="item-price" type="number" min="0.01" max="1000000" step="0.01" placeholder="Price" required></label>
+              <button class="button button-primary add-button" type="submit"><i class="bi bi-plus-lg"></i><span>Add item</span></button>
+            </form>
+            <div class="cart-toolbar"><span>ITEMS <strong id="cart-row-count">0</strong></span><span>Added by your group</span></div>
+            <div id="cart-list" class="cart-list"></div>
+            <div id="cart-empty" class="empty-state hidden"><span class="empty-icon"><i class="bi bi-basket"></i></span><strong>Your cart is taking a little break.</strong><p>Add the first item and get your group started.</p></div>
+            <div class="cart-footnote"><i class="bi bi-info-circle"></i> Everyone in this room can add, update, or remove items.</div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel summary-panel">
+              <div class="panel-heading compact-heading"><div><span class="eyebrow">THE NUMBERS</span><h2>Order summary</h2></div><span class="summary-mini-icon"><i class="bi bi-receipt"></i></span></div>
+              <div class="summary-line"><span>Subtotal</span><strong id="summary-subtotal">₹0</strong></div>
+              <div class="summary-line"><span>Delivery fee</span><strong class="free-label">FREE</strong></div>
+              <div class="goal-card"><div class="goal-top"><span>Free delivery goal</span><strong id="goal-percent">0%</strong></div><div class="progress-track"><div id="goal-progress" class="progress-fill"></div></div><p id="goal-message">Add items to reach your group's goal.</p></div>
+              <div class="summary-total"><span>Group total</span><strong id="summary-total">₹0</strong></div>
+              <button id="receipt-button" class="button button-primary button-wide receipt-button"><i class="bi bi-printer"></i> Create group receipt</button>
+              <p class="receipt-caption">A clear breakdown, ready to print.</p>
+            </section>
+          </aside>
+        </div>
+      </section>
+
+      <section id="activity-section" class="panel activity-panel activity-page hidden">
+        <div class="panel-heading"><div><span class="eyebrow">ROOM UPDATES</span><h2>Activity log</h2><p>A complete timeline of changes made by everyone in this room.</p></div><span class="activity-live"><span class="live-dot"></span> LIVE</span></div>
+        <div id="activity-list" class="activity-list"></div>
+        <div id="activity-empty" class="empty-activity hidden">No activity yet. Your group's updates will appear here.</div>
+      </section>
+
+      <section id="members-section" class="panel members-panel hidden">
+        <div class="panel-heading"><div><span class="eyebrow">YOUR PEOPLE</span><h2>Room members</h2><p>Everyone shopping in this room.</p></div><button id="members-invite" class="button button-outline"><i class="bi bi-copy"></i> Copy room code</button></div>
+        <div id="members-list" class="members-list"></div>
+      </section>
+
+      <footer class="app-footer"><span>© 2026 CartShare</span><span>Thoughtful shopping, shared together <i class="bi bi-heart-fill"></i></span></footer>
+    </main>
+  </div>
+
+  <!-- Receipt document -->
+  <section id="receipt-document" class="receipt-document" aria-label="Printable group receipt"></section>
+
+  <script src="js/storage.js"></script>
+  <script src="js/rooms.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/activity.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
