@@ -24,19 +24,19 @@ In shared environments such as college hostels, shared apartments, offices, and 
 ## 🖥️ Screenshots
 
 ### Login Page
-![Login Page](assets/Screenshots/loginPage.png)
+![Login Page](assets/screenshots/loginpage.png)
 
 ### Dashboard
-![Dashboard](assets/Screenshots/dashboard.png)
+![Dashboard](assets/screenshots/dashboard.png)
 
 ### Activity Log
-![Activity Log](assets/Screenshots/activitylog.png)
+![Activity Log](assets/screenshots/activitylog.png)
 
 ### Group Receipt
-![Group Receipt](assets/Screenshots/receipt.png)
+![Group Receipt](assets/screenshots/receipt.png)
 
 ### Room Management
-![Room Management](assets/Screenshots/roommanagement.png)
+![Room Management](assets/screenshots/roommanagement.png)
 
 ## 🛠️ Technologies Used
 
