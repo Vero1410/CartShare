@@ -23,6 +23,8 @@ In shared environments such as college hostels, shared apartments, offices, and 
 
 ## 🖥️ Screenshots
 
+## Application Screenshots
+
 ### Login Page
 ![Login Page](assets/screenshots/loginpage.png)
 
